@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ライト操作（コントローラー）</title>
+</head>
+<body>
+  <h1>ライトを操作</h1>
+  <button id="onBtn">ON</button>
+  <button id="offBtn">OFF</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAkBfg8b3Dp-Ee63ntqD53X45Br5qZ9Is",
+      authDomain: "right-c4ec8.firebaseapp.com",
+      databaseURL: "https://right-c4ec8-default-rtdb.firebaseio.com",
+      projectId: "right-c4ec8",
+      storageBucket: "right-c4ec8.appspot.com",
+      messagingSenderId: "905447571238",
+      appId: "1:905447571238:web:36ffc36136698667858be7",
+      measurementId: "G-WLTMEL6193"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const lightRef = ref(db, 'light');
+
+    document.getElementById("onBtn").onclick = () => set(lightRef, true);
+    document.getElementById("offBtn").onclick = () => set(lightRef, false);
+  </script>
+</body>
+</html>
